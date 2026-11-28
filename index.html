@@ -4,20 +4,1176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Muhammad Iman Dwi Darmawan — Marine & Industrial Automation Engineer specializing in PLC, electrical systems, mechanical systems, and maintenance engineering.">
+  <meta name="description" content="Muhammad Iman Dwi Darmawan — Marine & Industrial Automation Engineer.">
   <meta name="author" content="Muhammad Iman Dwi Darmawan">
   <meta name="theme-color" content="#0b1220">
 
-  <title>Muhammad Iman Dwi Darmawan | Marine & Industrial Automation Engineer</title>
+  <title>Muhammad Iman Dwi Darmawan | Engineering Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
-    /* CSS will be added in Step 1B */
+    /* ================================
+       DESIGN SYSTEM
+    ================================= */
+
+    :root {
+      --bg: #0b1220;
+      --bg-alt: #101a2b;
+      --surface: #142137;
+      --surface-hover: #1a2a43;
+      --text: #a0aec0;
+      --heading: #f3f7fc;
+      --border: rgba(255,255,255,.09);
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-soft: rgba(56,189,248,.12);
+      --header-bg: rgba(11,18,32,.88);
+      --shadow: 0 20px 60px rgba(0,0,0,.22);
+      --container: 1160px;
+      --radius: 16px;
+      --transition: .25s ease;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-alt: #eef3f8;
+      --surface: #fff;
+      --surface-hover: #f1f7fb;
+      --text: #64748b;
+      --heading: #0f172a;
+      --border: rgba(15,23,42,.1);
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --accent-soft: rgba(2,132,199,.1);
+      --header-bg: rgba(248,250,252,.92);
+      --shadow: 0 20px 60px rgba(15,23,42,.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    body, button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 105px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .gradient-text {
+      color: var(--accent);
+      background: linear-gradient(110deg, var(--accent), #67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: var(--accent);
+      font: 500 .74rem "JetBrains Mono", monospace;
+      letter-spacing: 1.5px;
+    }
+
+    .section-heading h2,
+    .resume-panel h2 {
+      color: var(--heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+    }
+
+    .section-description {
+      margin-top: 15px;
+      color: var(--text);
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 49px;
+      padding: 0 21px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: #061321;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--heading);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-small {
+      min-height: 39px;
+      padding: 0 14px;
+      font-size: .78rem;
+    }
+
+    /* NAVIGATION */
+
+    .header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 25px;
+    }
+
+    .logo {
+      color: var(--heading);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      color: var(--text);
+      font-size: .77rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--heading);
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover,
+    .menu-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      border-radius: 9px;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 740px;
+      padding: 130px 0 90px;
+      overflow: hidden;
+    }
+
+    .hero-background,
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .2;
+    }
+
+    .hero-overlay {
+      background:
+        linear-gradient(90deg, var(--bg) 0%, rgba(11,18,32,.88) 55%, rgba(11,18,32,.55)),
+        linear-gradient(0deg, var(--bg), transparent 50%);
+    }
+
+    html[data-theme="light"] .hero-overlay {
+      background: linear-gradient(90deg, rgba(248,250,252,.97), rgba(248,250,252,.82));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      color: var(--accent);
+      font: 500 .72rem "JetBrains Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 12px #22c55e;
+    }
+
+    .hero h1 {
+      color: var(--heading);
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      font-weight: 800;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      margin-top: 25px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .hero-description strong {
+      color: var(--heading);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .hero-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .hero-socials a {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      transition: var(--transition);
+    }
+
+    .hero-socials a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .hero-image-wrapper {
+      width: 100%;
+      max-width: 350px;
+      justify-self: end;
+    }
+
+    .hero-image-frame {
+      padding: 10px;
+      border: 1px solid rgba(56,189,248,.4);
+      border-radius: 22px;
+      background: rgba(56,189,248,.05);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-image-frame img {
+      height: 420px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 14px;
+    }
+
+    .hero-image-caption {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 25px;
+      color: var(--text);
+      font: .63rem "JetBrains Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    .caption-line {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      z-index: 3;
+      bottom: 28px;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--accent);
+      transform: translateX(-50%);
+      animation: float 2s infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .about-main p {
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .about-main .about-lead {
+      color: var(--heading);
+      font-size: 1.28rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .fact-item {
+      min-height: 125px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .fact-number {
+      display: block;
+      color: var(--accent);
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .fact-label {
+      color: var(--text);
+      font-size: .77rem;
+    }
+
+    /* EXPERTISE */
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .expertise-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: var(--transition);
+    }
+
+    .expertise-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .expertise-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .expertise-card h3 {
+      margin-bottom: 10px;
+      color: var(--heading);
+      font-size: 1rem;
+    }
+
+    .expertise-card p {
+      min-height: 85px;
+      color: var(--text);
+      font-size: .83rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 17px;
+    }
+
+    .tag-list span {
+      padding: 5px 9px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .66rem;
+      font-weight: 600;
+    }
+
+    /* EXPERIENCE */
+
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .experience-card {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 30px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      transition: var(--transition);
+    }
+
+    .experience-card:hover {
+      border-color: rgba(56,189,248,.5);
+      box-shadow: var(--shadow);
+    }
+
+    .experience-media {
+      min-height: 230px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--bg-alt);
+    }
+
+    .experience-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .experience-card:hover .experience-media img {
+      transform: scale(1.04);
+    }
+
+    .pelican-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(56,189,248,.2), transparent 55%),
+        var(--bg-alt);
+      border: 1px solid var(--border);
+    }
+
+    .pelican-placeholder span {
+      color: var(--accent);
+      font-size: 4rem;
+      font-weight: 800;
+      letter-spacing: -5px;
+    }
+
+    .pelican-placeholder small {
+      color: var(--text);
+      font: .63rem "JetBrains Mono", monospace;
+      letter-spacing: 1.5px;
+    }
+
+    .experience-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .experience-date,
+    .experience-type {
+      font: .68rem "JetBrains Mono", monospace;
+    }
+
+    .experience-date {
+      color: var(--accent);
+    }
+
+    .experience-type {
+      color: var(--text);
+    }
+
+    .experience-content h3 {
+      color: var(--heading);
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .experience-content h4 {
+      margin-top: 4px;
+      color: var(--accent);
+      font-size: .9rem;
+    }
+
+    .experience-content p {
+      margin-top: 12px;
+      color: var(--text);
+      font-size: .85rem;
+    }
+
+    .experience-details {
+      margin: 15px 0 0 18px;
+      color: var(--text);
+      font-size: .82rem;
+    }
+
+    .experience-details li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    /* PROJECTS */
+
+    .project-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      font-size: .76rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .project-image {
+      height: 205px;
+      overflow: hidden;
+      background: var(--bg-alt);
+      cursor: pointer;
+    }
+
+    .project-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.05);
+    }
+
+    .project-info {
+      padding: 21px;
+    }
+
+    .project-category {
+      color: var(--accent);
+      font: .65rem "JetBrains Mono", monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .project-info h3 {
+      margin: 9px 0;
+      color: var(--heading);
+      font-size: .98rem;
+    }
+
+    .project-info p {
+      color: var(--text);
+      font-size: .81rem;
+    }
+
+    .project-card[hidden] {
+      display: none;
+    }
+
+    /* EDUCATION */
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .education-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .education-period {
+      color: var(--accent);
+      font: .68rem "JetBrains Mono", monospace;
+    }
+
+    .education-card h3 {
+      margin-top: 17px;
+      color: var(--heading);
+      font-size: 1.15rem;
+    }
+
+    .education-card h4 {
+      margin-top: 6px;
+      color: var(--accent);
+      font-size: .9rem;
+    }
+
+    .education-card p {
+      margin-top: 12px;
+      color: var(--text);
+      font-size: .84rem;
+    }
+
+    .education-result {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 7px 11px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    /* LEADERSHIP */
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .leadership-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .leadership-card img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .leadership-card > div {
+      padding: 21px;
+    }
+
+    .card-kicker {
+      color: var(--accent);
+      font: .65rem "JetBrains Mono", monospace;
+      letter-spacing: 1px;
+    }
+
+    .leadership-card h3 {
+      margin: 9px 0;
+      color: var(--heading);
+      font-size: 1.05rem;
+    }
+
+    .leadership-card p {
+      color: var(--text);
+      font-size: .82rem;
+    }
+
+    /* RESUME */
+
+    .resume-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 50px;
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(56,189,248,.16), transparent 40%),
+        var(--surface);
+    }
+
+    .resume-panel h2 {
+      max-width: 650px;
+    }
+
+    .resume-panel p {
+      margin-top: 13px;
+      color: var(--text);
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 11px;
+      min-height: 160px;
+      padding: 23px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: var(--transition);
+    }
+
+    .contact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .contact-card i {
+      color: var(--accent);
+      font-size: 1.35rem;
+    }
+
+    .contact-card span {
+      color: var(--text);
+      font-size: .78rem;
+    }
+
+    .contact-card strong {
+      color: var(--heading);
+      font-size: .82rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-content p,
+    .footer-content > span {
+      color: var(--text);
+      font-size: .73rem;
+    }
+
+    /* IMAGE MODAL */
+
+    .modal {
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 40px;
+      background: rgba(0,0,0,.93);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal img {
+      width: auto;
+      max-width: min(900px, 90vw);
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 23px;
+      right: 28px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      background: transparent;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .modal-caption {
+      margin-top: 15px;
+      color: white;
+      font-size: .84rem;
+    }
+
+    /* REVEAL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-link {
+        font-size: .7rem;
+      }
+
+      .hero-content {
+        gap: 35px;
+      }
+
+      .expertise-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .section {
+        padding: 78px 0;
+      }
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .navbar {
+        min-height: 68px;
+        gap: 12px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        margin-left: auto;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        padding: 12px 22px 20px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-link {
+        padding: 11px 0;
+        font-size: .88rem;
+      }
+
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 125px 0 85px;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4.1rem);
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: .91rem;
+      }
+
+      .hero-image-wrapper {
+        justify-self: center;
+        max-width: 285px;
+      }
+
+      .hero-image-frame img {
+        height: 345px;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .expertise-grid,
+      .projects-grid,
+      .education-grid,
+      .leadership-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .expertise-card p {
+        min-height: auto;
+      }
+
+      .experience-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 17px;
+      }
+
+      .experience-media,
+      .experience-media img {
+        height: 215px;
+        min-height: 215px;
+      }
+
+      .resume-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: calc(100% - 30px);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .about-facts {
+        gap: 9px;
+      }
+
+      .fact-item {
+        min-height: 105px;
+        padding: 16px;
+      }
+
+      .fact-number {
+        font-size: 1.4rem;
+      }
+
+      .experience-meta {
+        flex-direction: column;
+      }
+
+      .project-filters {
+        gap: 7px;
+      }
+
+      .filter-btn {
+        padding: 8px 10px;
+        font-size: .68rem;
+      }
+
+      .resume-panel {
+        padding: 25px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -39,6 +1195,7 @@
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#education" class="nav-link">Education</a>
+        <a href="#leadership" class="nav-link">Leadership</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
 
@@ -46,7 +1203,9 @@
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
           <i class="fa-solid fa-sun"></i>
         </button>
-        <a href="resume.pdf" class="btn btn-small" download>Resume <i class="fa-solid fa-download"></i></a>
+        <a href="resume.pdf" class="btn btn-small" download>
+          Resume <i class="fa-solid fa-download"></i>
+        </a>
       </div>
     </nav>
   </header>
@@ -54,7 +1213,7 @@
   <main>
 
     <!-- HERO -->
-    <section class="hero section" id="home">
+    <section class="hero" id="home">
       <div class="hero-background">
         <video autoplay muted loop playsinline>
           <source src="hero-bg.mp4" type="video/mp4">
@@ -81,14 +1240,22 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#experience" class="btn">Explore My Experience <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#experience" class="btn">
+              Explore My Experience <i class="fa-solid fa-arrow-right"></i>
+            </a>
             <a href="#contact" class="btn btn-outline">Get in Touch</a>
           </div>
 
           <div class="hero-socials">
-            <a href="https://www.linkedin.com/in/mimandd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://www.instagram.com/iman_kerja/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="mailto:muhammadimandwidarmawan@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/in/mimandd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://www.instagram.com/iman_kerja/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="mailto:muhammadimandwidarmawan@gmail.com" aria-label="Email">
+              <i class="fa-regular fa-envelope"></i>
+            </a>
           </div>
         </div>
 
@@ -111,13 +1278,13 @@
     <!-- ABOUT -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-label">01 / ABOUT</span>
           <h2>Engineering with a <span class="gradient-text">Purpose.</span></h2>
         </div>
 
         <div class="about-grid">
-          <div class="about-main">
+          <div class="about-main reveal">
             <p class="about-lead">
               I am an early-career engineer with a background in
               Design and Manufacturing Engineering and hands-on
@@ -137,7 +1304,7 @@
             </p>
           </div>
 
-          <div class="about-facts">
+          <div class="about-facts reveal">
             <div class="fact-item">
               <span class="fact-number">D4</span>
               <span class="fact-label">Engineering Degree</span>
@@ -162,7 +1329,7 @@
     <!-- EXPERTISE -->
     <section class="section section-alt" id="expertise">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-label">02 / EXPERTISE</span>
           <h2>Technical <span class="gradient-text">Capabilities.</span></h2>
           <p class="section-description">
@@ -171,7 +1338,7 @@
         </div>
 
         <div class="expertise-grid">
-          <article class="expertise-card">
+          <article class="expertise-card reveal">
             <div class="expertise-icon"><i class="fa-solid fa-gears"></i></div>
             <h3>Marine Automation</h3>
             <p>Automation and control systems, onboard monitoring, propulsion-related systems, and navigation system integration.</p>
@@ -180,7 +1347,7 @@
             </div>
           </article>
 
-          <article class="expertise-card">
+          <article class="expertise-card reveal">
             <div class="expertise-icon"><i class="fa-solid fa-microchip"></i></div>
             <h3>PLC & Electrical</h3>
             <p>PLC programming, electrical control systems, power distribution, and control panel maintenance.</p>
@@ -189,7 +1356,7 @@
             </div>
           </article>
 
-          <article class="expertise-card">
+          <article class="expertise-card reveal">
             <div class="expertise-icon"><i class="fa-solid fa-industry"></i></div>
             <h3>Mechanical Systems</h3>
             <p>Mechanical equipment inspection, rotating equipment maintenance, and mechanical system troubleshooting.</p>
@@ -198,7 +1365,7 @@
             </div>
           </article>
 
-          <article class="expertise-card">
+          <article class="expertise-card reveal">
             <div class="expertise-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
             <h3>Maintenance & Reliability</h3>
             <p>Preventive and corrective maintenance, equipment inspection, testing, commissioning, and reliability improvement.</p>
@@ -207,7 +1374,7 @@
             </div>
           </article>
 
-          <article class="expertise-card">
+          <article class="expertise-card reveal">
             <div class="expertise-icon"><i class="fa-solid fa-cube"></i></div>
             <h3>Design & Manufacturing</h3>
             <p>Mechanical design, CAD modeling, engineering drawings, machining, and manufacturing processes.</p>
@@ -216,7 +1383,7 @@
             </div>
           </article>
 
-          <article class="expertise-card">
+          <article class="expertise-card reveal">
             <div class="expertise-icon"><i class="fa-solid fa-people-group"></i></div>
             <h3>Leadership & Coordination</h3>
             <p>Team coordination, cross-functional collaboration, project execution, and organizational leadership.</p>
@@ -231,7 +1398,7 @@
     <!-- EXPERIENCE -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-label">03 / EXPERIENCE</span>
           <h2>Professional <span class="gradient-text">Journey.</span></h2>
           <p class="section-description">
@@ -241,7 +1408,7 @@
 
         <div class="experience-list">
 
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <div class="experience-media pelican-placeholder">
               <span>PM</span>
               <small>MARINE AUTOMATION</small>
@@ -253,10 +1420,7 @@
               </div>
               <h3>Marine Automation Engineer</h3>
               <h4>Pelican Mitra Sejati</h4>
-              <p>
-                Working on marine automation and control systems,
-                electrical integration, and equipment reliability.
-              </p>
+              <p>Working on marine automation and control systems, electrical integration, and equipment reliability.</p>
               <ul class="experience-details">
                 <li>Design, integrate, install, and maintain marine automation and control systems, including propulsion, navigation, and onboard monitoring systems.</li>
                 <li>Develop and troubleshoot PLC programs, integrate marine electrical systems, and maintain power distribution and control panels.</li>
@@ -265,9 +1429,9 @@
             </div>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <div class="experience-media">
-              <img src="images/moya.jpeg" alt="Moya Indonesia Water Treatment Plant">
+              <img src="images/moya.jpeg" alt="Moya Indonesia Water Treatment Plant" loading="lazy">
             </div>
             <div class="experience-content">
               <div class="experience-meta">
@@ -276,9 +1440,7 @@
               </div>
               <h3>Maintenance Engineer</h3>
               <h4>Moya Indonesia — Air Batam Hulu</h4>
-              <p>
-                Supported maintenance activities across water treatment plant operations.
-              </p>
+              <p>Supported maintenance activities across water treatment plant operations.</p>
               <ul class="experience-details">
                 <li>Troubleshot and repaired rotating equipment, including pumps and compressors, supporting continuous plant operations.</li>
                 <li>Performed maintenance on piping systems and utility equipment in accordance with technical specifications.</li>
@@ -288,9 +1450,9 @@
             </div>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <div class="experience-media">
-              <img src="images/research-intern.jpeg" alt="Mechanical Design System Laboratory research">
+              <img src="images/research-intern.jpeg" alt="Mechanical Design System Laboratory" loading="lazy">
             </div>
             <div class="experience-content">
               <div class="experience-meta">
@@ -299,9 +1461,7 @@
               </div>
               <h3>Mechanical Design System Lab Research Intern</h3>
               <h4>National Formosa University, Taiwan</h4>
-              <p>
-                Contributed to a research project involving mechanical design and automation.
-              </p>
+              <p>Contributed to a research project involving mechanical design and automation.</p>
               <ul class="experience-details">
                 <li>Designed a seedling sorting machine structure using CAD and mechanical design methods.</li>
                 <li>Worked on conveyor and robotic arm integration for an automated sorting system.</li>
@@ -310,9 +1470,9 @@
             </div>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <div class="experience-media">
-              <img src="images/deservisman.jpeg" alt="DeservisMan electronics service">
+              <img src="images/deservisman.jpeg" alt="DeservisMan technical service" loading="lazy">
             </div>
             <div class="experience-content">
               <div class="experience-meta">
@@ -321,9 +1481,7 @@
               </div>
               <h3>Founder & Technical Support Lead</h3>
               <h4>DeservisMan</h4>
-              <p>
-                Led a technical service initiative focused on electronics repair and customer solutions.
-              </p>
+              <p>Led a technical service initiative focused on electronics repair and customer solutions.</p>
               <ul class="experience-details">
                 <li>Coordinated a technical team and managed service operations.</li>
                 <li>Organized repair workflows and service procedures to improve work consistency.</li>
@@ -332,9 +1490,9 @@
             </div>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <div class="experience-media">
-              <img src="images/sumitomo.jpeg" alt="Sumitomo Electric Wiring Systems">
+              <img src="images/sumitomo.jpeg" alt="Sumitomo Electric Wiring Systems" loading="lazy">
             </div>
             <div class="experience-content">
               <div class="experience-meta">
@@ -347,9 +1505,9 @@
             </div>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <div class="experience-media">
-              <img src="images/rapala.jpeg" alt="Rapala VMC Indonesia">
+              <img src="images/rapala.jpeg" alt="Rapala VMC Indonesia" loading="lazy">
             </div>
             <div class="experience-content">
               <div class="experience-meta">
@@ -369,7 +1527,7 @@
     <!-- PROJECTS -->
     <section class="section section-alt" id="projects">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-label">04 / PROJECTS</span>
           <h2>Selected <span class="gradient-text">Works.</span></h2>
           <p class="section-description">
@@ -385,22 +1543,20 @@
           <button class="filter-btn" data-filter="leadership">Leadership</button>
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Project cards will be rendered by JavaScript -->
-        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
 
     <!-- EDUCATION -->
     <section class="section" id="education">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-label">05 / EDUCATION</span>
           <h2>Academic <span class="gradient-text">Background.</span></h2>
         </div>
 
         <div class="education-grid">
-          <article class="education-card">
+          <article class="education-card reveal">
             <span class="education-period">August 2021 – October 2025</span>
             <h3>Bachelor of Applied Science (D4)</h3>
             <h4>Design and Manufacturing Engineering</h4>
@@ -408,7 +1564,7 @@
             <div class="education-result">GPA: 3.31 / 4.00</div>
           </article>
 
-          <article class="education-card">
+          <article class="education-card reveal">
             <span class="education-period">2024 – 2025</span>
             <h3>International Student Exchange</h3>
             <h4>Mechanical & Automation Engineering</h4>
@@ -422,14 +1578,14 @@
     <!-- LEADERSHIP & AWARDS -->
     <section class="section section-alt" id="leadership">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-label">06 / LEADERSHIP & RECOGNITION</span>
           <h2>Beyond <span class="gradient-text">Engineering.</span></h2>
         </div>
 
         <div class="leadership-grid">
-          <article class="leadership-card">
-            <img src="images/leadership1.jpg" alt="HIMATDM leadership activities">
+          <article class="leadership-card reveal">
+            <img src="images/leadership1.jpg" alt="HIMATDM leadership activities" loading="lazy">
             <div>
               <span class="card-kicker">LEADERSHIP</span>
               <h3>President of HIMATDM</h3>
@@ -437,8 +1593,8 @@
             </div>
           </article>
 
-          <article class="leadership-card">
-            <img src="images/leadership2.jpg" alt="Student organization activities">
+          <article class="leadership-card reveal">
+            <img src="images/leadership2.jpg" alt="Student organization activities" loading="lazy">
             <div>
               <span class="card-kicker">INTERNATIONAL EXPERIENCE</span>
               <h3>IISMA Student Representative</h3>
@@ -446,8 +1602,8 @@
             </div>
           </article>
 
-          <article class="leadership-card">
-            <img src="images/awards1.jpg" alt="Engineering competition recognition">
+          <article class="leadership-card reveal">
+            <img src="images/awards1.jpg" alt="Engineering competition recognition" loading="lazy">
             <div>
               <span class="card-kicker">ACHIEVEMENT</span>
               <h3>Best Paper — CDMA 2025</h3>
@@ -455,8 +1611,8 @@
             </div>
           </article>
 
-          <article class="leadership-card">
-            <img src="images/awards2.jpg" alt="Competition award">
+          <article class="leadership-card reveal">
+            <img src="images/awards2.jpg" alt="Competition award" loading="lazy">
             <div>
               <span class="card-kicker">ACHIEVEMENT</span>
               <h3>Marine Preneur Competition</h3>
@@ -470,7 +1626,7 @@
     <!-- RESUME -->
     <section class="section" id="resume">
       <div class="container">
-        <div class="resume-panel">
+        <div class="resume-panel reveal">
           <div>
             <span class="section-label">07 / RESUME</span>
             <h2>Let's build something <span class="gradient-text">reliable.</span></h2>
@@ -486,7 +1642,7 @@
     <!-- CONTACT -->
     <section class="section section-alt" id="contact">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading reveal">
           <span class="section-label">08 / CONTACT</span>
           <h2>Let's <span class="gradient-text">Connect.</span></h2>
           <p class="section-description">
@@ -495,19 +1651,19 @@
         </div>
 
         <div class="contact-grid">
-          <a href="mailto:muhammadimandwidarmawan@gmail.com" class="contact-card">
+          <a href="mailto:muhammadimandwidarmawan@gmail.com" class="contact-card reveal">
             <i class="fa-regular fa-envelope"></i>
             <span>Email</span>
             <strong>muhammadimandwidarmawan@gmail.com</strong>
           </a>
 
-          <a href="https://www.linkedin.com/in/mimandd" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <a href="https://www.linkedin.com/in/mimandd" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
             <i class="fa-brands fa-linkedin-in"></i>
             <span>LinkedIn</span>
             <strong>Connect professionally</strong>
           </a>
 
-          <a href="https://www.instagram.com/iman_kerja/" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <a href="https://www.instagram.com/iman_kerja/" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
             <i class="fa-brands fa-instagram"></i>
             <span>Instagram</span>
             <strong>@iman_kerja</strong>
@@ -527,9 +1683,9 @@
     </div>
   </footer>
 
-  <!-- PROJECT / IMAGE MODAL -->
+  <!-- IMAGE MODAL -->
   <div class="modal" id="imageModal" aria-hidden="true">
-    <button class="modal-close" id="modalClose" aria-label="Close modal">
+    <button class="modal-close" id="modalClose" aria-label="Close image">
       <i class="fa-solid fa-xmark"></i>
     </button>
     <img src="" alt="" id="modalImage">
@@ -537,7 +1693,349 @@
   </div>
 
   <script>
-    // JavaScript will be added in Step 1C
+    /* =================================
+       PROJECT DATA
+    ================================= */
+
+    const projects = [
+      {
+        title: "3D Mechanical Design",
+        category: "design",
+        label: "Mechanical Design",
+        image: "images/cad3d.jpg",
+        description: "3D mechanical modeling and component design using computer-aided design tools."
+      },
+      {
+        title: "2D Engineering Drawing",
+        category: "design",
+        label: "Mechanical Design",
+        image: "images/cad2d.jpg",
+        description: "Technical drawings and engineering documentation for mechanical components."
+      },
+      {
+        title: "Machining Process",
+        category: "manufacturing",
+        label: "Manufacturing",
+        image: "images/machining.jpg",
+        description: "Machining and manufacturing process activities involving workshop practices."
+      },
+      {
+        title: "Sand Casting",
+        category: "manufacturing",
+        label: "Manufacturing",
+        image: "images/sandcasting.jpg",
+        description: "Metal casting process using sand molds and basic manufacturing methods."
+      },
+      {
+        title: "Resin Casting",
+        category: "manufacturing",
+        label: "Manufacturing",
+        image: "images/resincasting.jpg",
+        description: "Resin casting process and practical exploration of material fabrication."
+      },
+      {
+        title: "Mechatronics Project",
+        category: "automation",
+        label: "Automation",
+        image: "images/mechatronic1.jpg",
+        description: "Mechatronics project integrating mechanical, electrical, and control concepts."
+      },
+      {
+        title: "Automation System",
+        category: "automation",
+        label: "Automation",
+        image: "images/mechatronic2.jpg",
+        description: "Automation system development and practical integration activities."
+      },
+      {
+        title: "DeservisMan Technical Service",
+        category: "manufacturing",
+        label: "Technical Service",
+        image: "images/proj-deservisman.jpg",
+        description: "Technical service operations, electronics troubleshooting, and repair activities."
+      },
+      {
+        title: "Final Year Project",
+        category: "design",
+        label: "Academic Project",
+        image: "images/finalyear.jpg",
+        description: "Final-year engineering project applying design and manufacturing knowledge."
+      },
+      {
+        title: "International Study Experience",
+        category: "leadership",
+        label: "International",
+        image: "images/studyabroad.jpg",
+        description: "International academic experience at National Formosa University, Taiwan."
+      },
+      {
+        title: "Student Organization Leadership",
+        category: "leadership",
+        label: "Leadership",
+        image: "images/leadership1.jpg",
+        description: "Organizational leadership, team coordination, and student development activities."
+      },
+      {
+        title: "International Student Representative",
+        category: "leadership",
+        label: "Leadership",
+        image: "images/leadership2.jpg",
+        description: "Coordination and representation activities during the IISMA exchange program."
+      },
+      {
+        title: "Engineering Recognition",
+        category: "leadership",
+        label: "Achievement",
+        image: "images/awards1.jpg",
+        description: "Academic and engineering achievements through research and innovation."
+      },
+      {
+        title: "Competition Achievement",
+        category: "leadership",
+        label: "Achievement",
+        image: "images/awards2.jpg",
+        description: "Recognition from student competitions and collaborative initiatives."
+      }
+    ];
+
+    /* =================================
+       RENDER PROJECTS
+    ================================= */
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderProjects(filter = "all") {
+      projectsGrid.innerHTML = "";
+
+      const filteredProjects = projects.filter(project =>
+        filter === "all" || project.category === filter
+      );
+
+      filteredProjects.forEach(project => {
+        const card = document.createElement("article");
+        card.className = "project-card reveal";
+
+        const imageWrapper = document.createElement("div");
+        imageWrapper.className = "project-image";
+        imageWrapper.tabIndex = 0;
+        imageWrapper.setAttribute("role", "button");
+        imageWrapper.setAttribute("aria-label", `View image: ${project.title}`);
+
+        const image = document.createElement("img");
+        image.src = project.image;
+        image.alt = project.title;
+        image.loading = "lazy";
+
+        imageWrapper.appendChild(image);
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        const category = document.createElement("span");
+        category.className = "project-category";
+        category.textContent = project.label;
+
+        const title = document.createElement("h3");
+        title.textContent = project.title;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        info.append(category, title, description);
+        card.append(imageWrapper, info);
+        projectsGrid.appendChild(card);
+
+        imageWrapper.addEventListener("click", () => {
+          openModal(project.image, project.title);
+        });
+
+        imageWrapper.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openModal(project.image, project.title);
+          }
+        });
+      });
+
+      observeRevealElements();
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderProjects(button.dataset.filter);
+      });
+    });
+
+    /* =================================
+       THEME TOGGLE
+    ================================= */
+
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlElement = document.documentElement;
+
+    function updateThemeIcon() {
+      const currentTheme = htmlElement.getAttribute("data-theme");
+      themeToggle.innerHTML = currentTheme === "dark"
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+      htmlElement.setAttribute("data-theme", savedTheme);
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = htmlElement.getAttribute("data-theme");
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+      htmlElement.setAttribute("data-theme", newTheme);
+      localStorage.setItem("portfolio-theme", newTheme);
+      updateThemeIcon();
+    });
+
+    /* =================================
+       MOBILE NAVIGATION
+    ================================= */
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navItems = document.querySelectorAll(".nav-link");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navItems.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    /* =================================
+       IMAGE MODAL
+    ================================= */
+
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalCaption = document.getElementById("modalCaption");
+    const modalClose = document.getElementById("modalClose");
+
+    function openModal(imageSrc, caption) {
+      modalImage.src = imageSrc;
+      modalImage.alt = caption;
+      modalCaption.textContent = caption;
+      imageModal.classList.add("active");
+      imageModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      imageModal.classList.remove("active");
+      imageModal.setAttribute("aria-hidden", "true");
+      modalImage.src = "";
+      document.body.style.overflow = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+
+    imageModal.addEventListener("click", event => {
+      if (event.target === imageModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && imageModal.classList.contains("active")) {
+        closeModal();
+      }
+    });
+
+    /* =================================
+       CURRENT YEAR
+    ================================= */
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    /* =================================
+       SCROLL REVEAL
+    ================================= */
+
+    let revealObserver;
+
+    function observeRevealElements() {
+      const elements = document.querySelectorAll(".reveal:not(.visible)");
+
+      if (!("IntersectionObserver" in window)) {
+        elements.forEach(element => element.classList.add("visible"));
+        return;
+      }
+
+      if (revealObserver) {
+        elements.forEach(element => revealObserver.observe(element));
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+    }
+
+    observeRevealElements();
+
+    /* =================================
+       ACTIVE NAVIGATION ON SCROLL
+    ================================= */
+
+    const pageSections = document.querySelectorAll("main section[id]");
+
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+
+            navItems.forEach(link => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === `#${activeId}`
+              );
+            });
+          }
+        });
+      }, {
+        rootMargin: "-35% 0px -55% 0px"
+      });
+
+      pageSections.forEach(section => sectionObserver.observe(section));
+    }
+
+    /* INITIALIZE PROJECTS */
+
+    renderProjects("all");
   </script>
 
 </body>
