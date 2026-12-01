@@ -132,8 +132,42 @@
     .about-stamp { min-height: 320px; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; border: 1px solid var(--line-strong); background: linear-gradient(145deg, var(--panel-2), var(--panel)); overflow: hidden; }
     .about-stamp::after { content: "IM"; position: absolute; right: -18px; bottom: -82px; color: rgba(255,77,90,.08); font: 800 18rem/.8 var(--display); }
     .stamp-top, .stamp-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font: .62rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
-    .stamp-center { position: relative; z-index: 1; color: var(--accent); font: 700 4rem/.9 var(--display); text-transform: uppercase; }
-    .stamp-center small { display: block; margin-top: 12px; color: var(--heading); font: 500 .68rem var(--mono); letter-spacing: .1em; }
+   
+.stamp-center {
+  position: relative;
+  z-index: 1;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--accent);
+  font: 700 4.5rem/.9 var(--display);
+  text-transform: uppercase;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(10, 13, 20, .88) 0%,
+      rgba(10, 13, 20, .48) 55%,
+      rgba(10, 13, 20, .15) 100%
+    ),
+    url("images/iman-profile.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+  border-left: 3px solid var(--accent);
+}
+
+.stamp-center small {
+  display: block;
+  margin-top: 14px;
+  color: #ffffff;
+  font: 500 .68rem var(--mono);
+  letter-spacing: .1em;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+}
+
     .about-copy .lead { color: var(--heading); font-size: 1.35rem; line-height: 1.55; font-weight: 600; }
     .about-copy p + p { margin-top: 18px; }
     .about-metrics { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 35px; border: 1px solid var(--line); }
