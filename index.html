@@ -212,10 +212,11 @@
     
 /* ORGANIZATIONS & VENTURES */
 .organization-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 28px;
   margin-top: 48px;
+  align-items: stretch;
 }
 
 .organization-card {
@@ -291,9 +292,10 @@
 
 @media (max-width: 768px) {
   .organization-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
     gap: 20px;
   }
+}
 
   .organization-logo {
     min-height: 180px;
